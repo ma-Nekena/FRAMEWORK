@@ -12,9 +12,15 @@ public class DatabaseManager {
         config = databaseConfig;
     }
 
-    public static Connection getConnection() throws SQLException{
-        if(config == null){
-            throw new SQLException("La base de donnee n est pas configuree.");
+    public static Connection getConnection() throws SQLException {
+        if (config == null) {
+            throw new SQLException("La base de données n'est pas configurée.");
+        }
+
+        try {
+            Class.forName("org.postgresql.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new SQLException("Pilote PostgreSQL introuvable.", e);
         }
 
         return DriverManager.getConnection(
@@ -24,3 +30,4 @@ public class DatabaseManager {
         );
     }
 }
+
